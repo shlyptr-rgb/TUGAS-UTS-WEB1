@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pemesanan Buku</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/checkout.js"></script>
+  <style>
+    /* 🌸 Warna dan gaya umum */
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f8e1f4, #d6f6ff, #fef6c9);
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    header {
+      background-color: #b5e2fa;
+      width: 100%;
+      text-align: center;
+      padding: 20px 0;
+      border-bottom: 3px solid #a18cd1;
+    }
+
+    header h2 {
+      margin: 0;
+      color: #4a148c;
+      font-weight: 700;
+    }
+
+    main {
+      width: 100%;
+      max-width: 600px;
+      background: #fff;
+      margin: 30px auto;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      padding: 30px 40px;
+    }
+
+    h3 {
+      color: #6a1b9a;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 8px;
+      margin-bottom: 15px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      margin-top: 10px;
+      font-weight: 500;
+    }
+
+    input, textarea, select {
+      margin-top: 5px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 1em;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: #a18cd1;
+      box-shadow: 0 0 6px rgba(161, 140, 209, 0.4);
+    }
+
+    textarea {
+      resize: none;
+      height: 80px;
+    }
+
+    #tambahPesananBtn, button[type="submit"], .back-btn {
+      margin-top: 20px;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 1em;
+    }
+
+    #tambahPesananBtn {
+      background: #b39ddb;
+      color: white;
+    }
+
+    #tambahPesananBtn:hover {
+      background: #9575cd;
+    }
+
+    button[type="submit"] {
+      background: #81c784;
+      color: white;
+    }
+
+    button[type="submit"]:hover {
+      background: #66bb6a;
+    }
+
+    .back-btn {
+      background: #ffcc80;
+      color: #5d4037;
+      width: 100%;
+      margin-top: 25px;
+    }
+
+    .back-btn:hover {
+      background: #ffb74d;
+    }
+
+    #hasilPemesanan {
+      background: #f3e5f5;
+      border-radius: 15px;
+      padding: 20px;
+      margin-top: 30px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 480px) {
+      main {
+        padding: 20px;
+        margin: 20px;
+      }
+      button {
+        font-size: 0.9em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h2>📚 Form Pemesanan Buku</h2>
+  </header>
+
+  <main>
+    <section class="form-section">
+      <h3>Data Pemesan</h3>
+      <form id="formPemesanan">
+        <label for="nama">Nama Pemesan</label>
+        <input type="text" id="nama" placeholder="Masukkan nama kamu" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="contoh@email.com" required>
+
+        <label for="alamat">Alamat</label>
+        <textarea id="alamat" placeholder="Masukkan alamat lengkap" required></textarea>
+
+        <h3>Data Buku yang Dipesan</h3>
+        <div id="listPesanan"></div>
+        <button type="button" id="tambahPesananBtn">+ Tambah Buku</button>
+
+        <h3>Metode Pembayaran</h3>
+        <select id="metodePembayaran" required>
+          <option value="">-- Pilih Metode --</option>
+          <option value="Transfer Bank">Transfer Bank</option>
+          <option value="COD">COD</option>
+          <option value="E-Wallet">E-Wallet</option>
+        </select>
+
+        <button type="submit">💾 Simpan Pemesanan</button>
+      </form>
+    </section>
+
+    <button onclick="location.href='dashboard.html'" class="back-btn">⬅️ Kembali ke Dashboard</button>
+
+    <section id="hasilPemesanan" class="hidden">
+      <h3>Detail Pemesanan</h3>
+      <div id="outputPemesanan"></div>
+    </section>
+  </main>
+</body>
+</html>

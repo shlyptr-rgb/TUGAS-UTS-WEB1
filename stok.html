@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informasi Stok / Katalog Buku</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="stok-container">
+        <h2>📚 Informasi Stok / Katalog Buku</h2>
+
+        <table id="tabelBuku" border="1" cellpadding="8">
+            <thead>
+                <tr>
+                    <th>Kode Buku</th>
+                    <th>Judul</th>
+                    <th>Jenis</th>
+                    <th>Edisi</th>
+                    <th>Stok</th>
+                    <th>Harga</th>
+                    <th>Cover</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        <h3>➕ Tambah Buku Baru</h3>
+        <div class="form-tambah">
+            <input type="text" id="kode" placeholder="Kode Buku">
+            <input type="text" id="nama" placeholder="Nama Buku">
+            <input type="text" id="jenis" placeholder="Jenis Buku">
+            <input type="text" id="edisi" placeholder="Edisi">
+            <input type="number" id="stok" placeholder="Stok">
+            <input type="text" id="harga" placeholder="Harga (contoh: Rp 100.000)">
+            <input type="text" id="cover" placeholder="URL Gambar Cover">
+            <button id="tambahBtn">Tambah</button>
+        </div>
+
+        <button onclick="location.href='dashboard.html'" class="back-btn">⬅️ Kembali ke Dashboard</button>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script>
+        const tbody = document.querySelector("#tabelBuku tbody");
+
+        // Fungsi tampil data awal
+        function tampilkanData() {
+            tbody.innerHTML = "";
+            dataKatalogBuku.forEach(buku => {
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td>${buku.kodeBarang}</td>
+                    <td>${buku.namaBarang}</td>
+                    <td>${buku.jenisBarang}</td>
+                    <td>${buku.edisi}</td>
+                    <td>${buku.stok}</td>
+                    <td>${buku.harga}</td>
+                    <td><img src="${buku.cover}" alt="${buku.namaBarang}" width="60"></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        tampilkanData();
+
+        // Tambah buku baru
+        document.getElementById("tambahBtn").onclick = function() {
+            const bukuBaru = {
+                kodeBarang: document.getElementById("kode").value,
+                namaBarang: document.getElementById("nama").value,
+                jenisBarang: document.getElementById("jenis").value,
+                edisi: document.getElementById("edisi").value,
+                stok: parseInt(document.getElementById("stok").value),
+                harga: document.getElementById("harga").value,
+                cover: document.getElementById("cover").value
+            };
+
+            if (bukuBaru.kodeBarang && bukuBaru.namaBarang) {
+                dataKatalogBuku.push(bukuBaru);
+                tampilkanData();
+                alert("Data buku baru berhasil ditambahkan!");
+                document.querySelectorAll(".form-tambah input").forEach(i => i.value = "");
+            } else {
+                alert("Isi minimal Kode dan Nama Buku!");
+            }
+        };
+    </script>
+</body>
+</html>

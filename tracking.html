@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tracking Pengiriman</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <main class="tracking-container">
+    <section class="tracking-form">
+        <h2>🚚 Tracking Pengiriman</h2>
+      <label for="nomorDO">Masukkan Nomor Delivery Order (DO):</label>
+      <input type="text" id="nomorDO" placeholder="Contoh: 20230012">
+      <button id="cariBtn">Cari</button>
+    </section>
+
+    <section id="hasilTracking" class="hidden">
+      <h3>Detail Pengiriman</h3>
+      <div class="tracking-detail">
+        <p><strong>Nama Pemesan:</strong> <span id="namaPemesan"></span></p>
+        <p><strong>Status Pengiriman:</strong> <span id="statusPengiriman"></span></p>
+        <p><strong>Ekspedisi:</strong> <span id="ekspedisi"></span></p>
+        <p><strong>Tanggal Kirim:</strong> <span id="tanggalKirim"></span></p>
+        <p><strong>Paket:</strong> <span id="paket"></span></p>
+        <p><strong>Total:</strong> <span id="total"></span></p>
+      </div>
+
+      <h4>Perjalanan:</h4>
+      <ul id="perjalananList"></ul>
+    </section>
+
+    <div class="button-container">
+      <button onclick="location.href='dashboard.html'" class="back-btn">⬅️ Kembali ke Dashboard</button>
+    </div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script>
+    const cariBtn = document.getElementById("cariBtn");
+
+    cariBtn.addEventListener("click", () => {
+      const doNomor = document.getElementById("nomorDO").value.trim();
+      const hasilDiv = document.getElementById("hasilTracking");
+
+      if (dataTracking[doNomor]) {
+        const data = dataTracking[doNomor];
+        document.getElementById("namaPemesan").textContent = data.nama;
+        document.getElementById("statusPengiriman").textContent = data.status;
+        document.getElementById("ekspedisi").textContent = data.ekspedisi;
+        document.getElementById("tanggalKirim").textContent = data.tanggalKirim;
+        document.getElementById("paket").textContent = data.paket;
+        document.getElementById("total").textContent = data.total;
+
+        // tampilkan list perjalanan
+        const list = document.getElementById("perjalananList");
+        list.innerHTML = "";
+        data.perjalanan.forEach(p => {
+          const li = document.createElement("li");
+          li.textContent = `${p.waktu} - ${p.keterangan}`;
+          list.appendChild(li);
+        });
+
+        hasilDiv.classList.remove("hidden");
+      } else {
+        alert("Nomor DO tidak ditemukan!");
+        hasilDiv.classList.add("hidden");
+      }
+    });
+  </script>
+</body>
+</html>

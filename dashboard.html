@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Pemesanan Buku</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="container">
+        <h2 id="greeting"></h2>
+
+    <div class="menu">
+      <button onclick="location.href='stok.html'">📖 Informasi Stok / Katalog</button>
+      <button onclick="location.href='checkout.html'">💳 Pemesanan Buku</button>
+      <button onclick="location.href='tracking.html'">🚚 Tracking Pengiriman</button>
+      <button onclick="logout()" class="logout">Logout</button>
+    </div>
+  </div>
+
+ <script>
+        // Ambil data user dari sessionStorage
+        const user = JSON.parse(sessionStorage.getItem("loggedInUser"));
+
+        // Cek apakah user sudah login
+        if (!user) {
+            alert("Anda harus login terlebih dahulu!");
+            window.location.href = "login.html";
+        }
+
+        // Tentukan waktu sekarang
+        const jam = new Date().getHours();
+        let sapaan = "";
+
+        if (jam >= 5 && jam < 11) sapaan = "Selamat Pagi ☀️";
+        else if (jam >= 11 && jam < 15) sapaan = "Selamat Siang 🌤️";
+        else if (jam >= 15 && jam < 18) sapaan = "Selamat Sore 🌇";
+        else sapaan = "Selamat Malam 🌙";
+
+        // Tampilkan greeting dengan nama user
+        document.getElementById("greeting").textContent = `${sapaan}, ${user.nama}!`;
+
+       function logout() {
+      localStorage.removeItem("userLogin");
+      alert("Anda telah logout.");
+      window.location.href = "login.html";
+        };
+    </script>
+</body>
+</html>
