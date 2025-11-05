@@ -1,0 +1,30 @@
+.tracking-container {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 30px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.tracking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.tracking-detail p {
+  margin: 6px 0;
+}
+
+#hasilTracking {
+  margin-top: 25px;
+  background: #f9f7ff;
+  padding: 20px;
+  border-radius: 15px;
+}
+
+.button-container {
+  text-align: center;
+  margin-top: 25px;
+}
